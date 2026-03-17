@@ -9,7 +9,7 @@ This portfolio showcases my SQL expertise through a comprehensive X Company Mana
 ## Structure
 
 ```
-SQL-Portfolio/
+SQL-MySQL/
 ├── 01-Database-Setup/          # Core database schema and data
 │   ├── 01_Tables.sql           # Table definitions with constraints
 │   ├── 02_Data.sql             # Sample data insertion (100+ records)
