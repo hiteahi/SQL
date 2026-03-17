@@ -1,6 +1,6 @@
 -- ============================================
 -- PERFORMANCE OPTIMIZATION
--- Query Optimization
+-- 1 Query Optimization
 -- 2 Indexing Strategies
 -- 3 Performance Techniques
 -- 4 OLTP vs OLAP Examples
@@ -22,30 +22,30 @@ EXPLAIN ANALYZE SELECT * FROM employees WHERE department_id = 1;
 
 -- Optimization examples
 
--- ❌ BAD: SELECT *
+-- BAD: SELECT *
 -- SELECT * FROM employees;
 
--- ✅ GOOD: Specify columns
+-- GOOD: Specify columns
 SELECT employee_id, first_name, last_name, salary FROM employees;
 
--- ❌ BAD: Function in WHERE
+-- BAD: Function in WHERE
 -- SELECT * FROM employees WHERE YEAR(hire_date) = 2023;
 
--- ✅ GOOD: Direct comparison
+-- GOOD: Direct comparison
 SELECT * FROM employees 
 WHERE hire_date >= '2023-01-01' AND hire_date < '2024-01-01';
 
--- ❌ BAD: OR conditions
+-- BAD: OR conditions
 -- SELECT * FROM employees WHERE department_id = 1 OR department_id = 2;
 
--- ✅ GOOD: IN clause
+-- GOOD: IN clause
 SELECT * FROM employees WHERE department_id IN (1, 2);
 
--- ❌ BAD: Subquery in SELECT
+-- BAD: Subquery in SELECT
 -- SELECT name, (SELECT department_name FROM departments WHERE department_id = e.department_id)
 -- FROM employees e;
 
--- ✅ GOOD: JOIN
+-- GOOD: JOIN
 SELECT e.first_name, d.department_name
 FROM employees e
 JOIN departments d ON e.department_id = d.department_id;
@@ -88,8 +88,8 @@ WHERE EXISTS (
 );
 
 -- Avoid wildcard at start of LIKE
--- ❌ BAD: SELECT * FROM employees WHERE first_name LIKE '%John%';
--- ✅ GOOD: SELECT * FROM employees WHERE first_name LIKE 'John%';
+-- BAD: SELECT * FROM employees WHERE first_name LIKE '%John%';
+-- GOOD: SELECT * FROM employees WHERE first_name LIKE 'John%';
 
 -- Use UNION ALL instead of UNION when duplicates don't matter
 SELECT first_name FROM employees WHERE department_id = 1

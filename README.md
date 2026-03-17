@@ -2,7 +2,7 @@
 
 A complete SQL learning portfolio demonstrating database design, query optimization, and advanced SQL concepts through a real-world company management system.
 
-## Project Overview
+## Overview
 
 This portfolio showcases my SQL expertise through a comprehensive X Company Management System database, covering everything from fundamental concepts to advanced performance optimization techniques. The project includes 1,500+ lines of production-ready SQL code with learning modules and practical examples.
 
@@ -109,7 +109,7 @@ SELECT COUNT(*) FROM employees;  -- Should return 50+ records
 - Partitioning strategies
 - Caching and materialized views
 
-## 💡 Key SQL Concepts Demonstrated
+## Key SQL Concepts Demonstrated
 
 ### 1. Complex Joins
 ```sql
